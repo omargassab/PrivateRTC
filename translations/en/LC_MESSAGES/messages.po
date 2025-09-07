@@ -1,0 +1,54 @@
+# English translations for PROJECT.
+# Copyright (C) 2025 ORGANIZATION
+# This file is distributed under the same license as the PROJECT project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2025.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2025-09-07 06:45+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: en <LL@li.org>\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.12.1\n"
+
+msgid "Secure P2P Chat"
+msgstr "Secure P2P Chat"
+
+msgid "Load Session"
+msgstr "Load Session"
+
+msgid "Save Session"
+msgstr "Save Session"
+
+msgid "Settings"
+msgstr "Settings"
+
+msgid "Toggle Theme"
+msgstr "Toggle Theme"
+
+msgid "Welcome! Load a session file or send a message to start."
+msgstr "Welcome! Load a session file or send a message to start."
+
+msgid "System"
+msgstr "System"
+
+msgid "Type a message..."
+msgstr "Type a message..."
+
+msgid "Send Message"
+msgstr "Send Message"
+
+msgid "Session loaded successfully!"
+msgstr "Session loaded successfully!"
+
+msgid "Error: Could not load the session file. It might be corrupted."
+msgstr "Error: Could not load the session file. It might be corrupted."
+
+msgid "Session saved!"
+msgstr "Session saved!"

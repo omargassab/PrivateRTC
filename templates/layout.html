@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="{{ CURRENT_LANG }}" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+        <style>
+        /* --- Color Palette & Design System (Same as before) --- */
+        :root {
+            --font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+            --background-primary: #121212; --background-secondary: #1E1E1E; --background-tertiary: #2a2a2a;
+            --text-primary: #EAEAEA; --text-secondary: #B0B0B0; --accent-primary: #4A90E2; --accent-secondary: #50E3C2;
+            --border-color: #333333; --message-sent-bg: #26486B; --message-received-bg: #3A3A3A; --shadow-color: rgba(0, 0, 0, 0.4);
+            --status-connected: #50E3C2; --status-disconnected: #F5A623; --status-failed: #D0021B;
+        }
+        [data-theme="light"] {
+            --background-primary: #F4F5F7; --background-secondary: #FFFFFF; --background-tertiary: #EAEBF0;
+            --text-primary: #172B4D; --text-secondary: #5E6C84; --accent-primary: #0052CC; --accent-secondary: #00875A;
+            --border-color: #DFE1E6; --message-sent-bg: #DDEBFF; --message-received-bg: #F1F2F4; --shadow-color: rgba(0, 0, 0, 0.1);
+            --status-connected: #00875A; --status-disconnected: #FF8B00; --status-failed: #DE350B;
+        }
+        /* --- General, Container, Header, Controls, Buttons... (Same as before) --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: var(--font-family); background-color: var(--background-primary); color: var(--text-primary); display: flex; justify-content: center; align-items: center; height: 100vh; overflow: hidden; transition: background-color 0.3s, color 0.3s; }
+        .chat-container { width: 100%; max-width: 800px; height: 95vh; max-height: 900px; background-color: var(--background-secondary); border-radius: 12px; box-shadow: 0 10px 30px var(--shadow-color); display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--border-color); }
+        .chat-header { padding: 1rem 1.5rem; background-color: var(--background-secondary); border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; }
+        .chat-header h1 { font-size: 1.25rem; color: var(--text-primary); font-weight: 600; }
+        .controls { display: flex; align-items: center; gap: 1rem; }
+        .icon-button { background: none; border: none; cursor: pointer; color: var(--text-secondary); font-size: 1.5rem; padding: 0.5rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: background-color 0.2s, color 0.2s; }
+        .icon-button:hover { background-color: var(--background-tertiary); color: var(--accent-primary); }
+        .settings-dropdown { position: relative; }
+        .dropdown-content { display: none; position: absolute; right: 0; background-color: var(--background-tertiary); min-width: 160px; box-shadow: 0 8px 16px var(--shadow-color); z-index: 100; border-radius: 8px; padding: 0.5rem 0; border: 1px solid var(--border-color); }
+        .dropdown-content a, .dropdown-content .theme-toggle { color: var(--text-primary); padding: 12px 16px; text-decoration: none; display: flex; align-items: center; justify-content: space-between; font-size: 0.9rem; cursor: pointer; }
+        .dropdown-content a:hover, .dropdown-content .theme-toggle:hover { background-color: var(--accent-primary); color: white; }
+        .settings-dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        /* NEW: Styles for a visual separator */
+        .dropdown-divider {
+            height: 1px;
+            margin: 0.5rem 0;
+            overflow: hidden;
+            background-color: var(--border-color);
+            border: 0;
+        }
+
+        /* --- Messages Area --- */
+        /* --- Messages Area... (Same as before) --- */
+        .messages-area { flex-grow: 1; padding: 1.5rem; overflow-y: auto; display: flex; flex-direction: column; gap: 1rem; }
+        .messages-area::-webkit-scrollbar { width: 8px; } .messages-area::-webkit-scrollbar-track { background: var(--background-secondary); } .messages-area::-webkit-scrollbar-thumb { background-color: #555; border-radius: 4px; } .messages-area::-webkit-scrollbar-thumb:hover { background-color: var(--accent-primary); }
+        .message { display: flex; flex-direction: column; max-width: 75%; animation: fadeIn 0.3s ease-in-out; }
+        .message .bubble { padding: 0.75rem 1rem; border-radius: 18px; color: var(--text-primary); line-height: 1.5; word-wrap: break-word; }
+        .message .meta { font-size: 0.75rem; color: var(--text-secondary); margin: 0.25rem 0.5rem 0; }
+        .message.sent { align-self: flex-end; align-items: flex-end; } .message.sent .bubble { background-color: var(--message-sent-bg); border-bottom-right-radius: 4px; }
+        .message.received { align-self: flex-start; align-items: flex-start; } .message.received .bubble { background-color: var(--message-received-bg); border-bottom-left-radius: 4px; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        /* --- Input Area... (Same as before) --- */
+        .input-area { padding: 1rem 1.5rem; border-top: 1px solid var(--border-color); display: flex; gap: 1rem; align-items: center; background-color: var(--background-secondary); }
+        .input-area input[type="text"] { flex-grow: 1; padding: 0.75rem 1rem; border-radius: 20px; border: 1px solid var(--border-color); background-color: var(--background-tertiary); color: var(--text-primary); font-size: 1rem; outline: none; transition: border-color 0.2s, box-shadow 0.2s; }
+        .input-area input[type="text"]:focus { border-color: var(--accent-primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-primary) 25%, transparent); }
+        .input-area button { background-color: var(--accent-primary); color: white; border: none; width: 44px; height: 44px; border-radius: 50%; font-size: 1.5rem; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background-color 0.2s, transform 0.1s; flex-shrink: 0; }
+        .input-area button:hover { background-color: color-mix(in srgb, var(--accent-primary) 90%, #000); } .input-area button:active { transform: scale(0.95); }
+        #file-loader { display: none; }
+        
+        /* --- NEW STYLES for Modal and Connection Status --- */
+        .connection-status { font-size: 0.8rem; font-weight: 600; padding: 0.2rem 0.6rem; border-radius: 12px; margin-left: 1rem; }
+        .status-disconnected { background-color: var(--status-disconnected); color: white; }
+        .status-connecting, .status-new { background-color: var(--border-color); color: var(--text-primary); }
+        .status-connected { background-color: var(--status-connected); color: white; }
+        .status-failed { background-color: var(--status-failed); color: white; }
+
+        .modal { display: none; position: fixed; z-index: 99; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.6); backdrop-filter: blur(5px); }
+        .modal-content { background-color: var(--background-secondary); margin: 10% auto; padding: 2rem; border: 1px solid var(--border-color); width: 90%; max-width: 600px; border-radius: 12px; box-shadow: 0 10px 30px var(--shadow-color); animation: slideIn 0.3s ease-out; }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem; margin-bottom: 1rem; }
+        .modal-header h2 { color: var(--text-primary); }
+        .close-btn { color: var(--text-secondary); font-size: 2rem; font-weight: bold; cursor: pointer; } .close-btn:hover { color: var(--text-primary); }
+        .modal-body { display: flex; flex-direction: column; gap: 1.5rem; }
+        .modal-body h3 { color: var(--accent-primary); border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; }
+        .modal-body p { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; }
+        .sdp-box { width: 100%; height: 100px; background-color: var(--background-tertiary); color: var(--text-primary); border: 1px solid var(--border-color); border-radius: 6px; padding: 0.5rem; font-family: monospace; font-size: 0.8rem; }
+        .modal-button { background-color: var(--accent-primary); color: white; border: none; padding: 0.75rem 1.25rem; border-radius: 6px; cursor: pointer; font-weight: 600; transition: background-color 0.2s; }
+        .modal-button:hover { background-color: color-mix(in srgb, var(--accent-primary) 90%, #000); }
+        @keyframes slideIn { from { transform: translateY(-50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    </style>
+</head>
+<body>
+    <div class="chat-container">
+        {% block content %}{% endblock %}
+    </div>
+
+    <!-- The new JS file is loaded here -->
+    <script src="{{ url_for('static', filename='main.js') }}"></script>
+
+    <script>
+        // Theme toggler can remain here as it's simple UI logic
+        document.addEventListener('DOMContentLoaded', function () {
+            const themeToggle = document.getElementById('theme-toggle');
+            const sunIcon = document.getElementById('sun-icon');
+            const moonIcon = document.getElementById('moon-icon');
+            const htmlElement = document.documentElement;
+            const savedTheme = localStorage.getItem('theme') || 'dark';
+            htmlElement.setAttribute('data-theme', savedTheme);
+            sunIcon.style.display = savedTheme === 'light' ? 'none' : 'block';
+            moonIcon.style.display = savedTheme === 'light' ? 'block' : 'none';
+
+            themeToggle.addEventListener('click', () => {
+                const currentTheme = htmlElement.getAttribute('data-theme');
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                htmlElement.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+                sunIcon.style.display = newTheme === 'light' ? 'none' : 'block';
+                moonIcon.style.display = newTheme === 'light' ? 'block' : 'none';
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<!-- Invisible file input -->
+<input type="file" id="file-loader" accept=".json">
+
+<!-- Main Chat Header -->
+<header class="chat-header">
+    <div style="display: flex; align-items: center;">
+        <h1>{{ _('Secure P2P Chat') }}</h1>
+        <span id="connection-status" class="connection-status status-disconnected">Status: disconnected</span>
+    </div>
+    <div class="controls">
+        <button id="connect-btn" class="icon-button" title="{{ _('Connect') }}">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.72"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.72-1.72"/></svg>
+        </button>
+        <!-- NEW: "Clear Chat" Button -->
+        <button id="clear-chat-btn" class="icon-button" title="{{ _('Clear Chat') }}">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+        </button>
+        <button id="load-session-btn" class="icon-button" title="{{ _('Load Session') }}">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        </button>
+        <button id="save-session-btn" class="icon-button" title="{{ _('Save Session') }}">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </button>
+        <div class="settings-dropdown">
+            <button class="icon-button" title="{{ _('Settings') }}">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </button>
+            <div class="dropdown-content">
+                <!-- Theme Toggle -->
+                <div id="theme-toggle" class="theme-toggle">
+                    <span>{{ _('Toggle Theme') }}</span>
+                    <span>
+                        <!-- CRITICAL FIX: Re-added full SVG code for icons -->
+                        <svg id="sun-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                        <svg id="moon-icon" style="display: none;" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    </span>
+                </div>
+                
+                <!-- NEW: Added divider for clean separation -->
+                <hr class="dropdown-divider">
+
+                 <!-- Language Links -->
+                {% for lang_code, lang_name in AVAILABLE_LANGS.items() %}
+                    <a href="?lang={{ lang_code }}">{{ lang_name }}</a>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Main Message Area -->
+<main class="messages-area" id="messages-area">
+    <div class="message received"><div class="bubble">{{ _('Welcome! Press the link icon to start a new session or load a previous one.') }}</div><div class="meta">{{ _('System') }}</div></div>
+</main>
+
+<!-- Message Input Footer -->
+<footer class="input-area">
+    <input type="text" id="message-input" placeholder="{{ _('Type a message...') }}">
+    <button id="send-btn" title="{{ _('Send Message') }}">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+    </button>
+</footer>
+
+<!-- Connection Setup Modal -->
+<div id="connection-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>{{ _('P2P Connection Setup') }}</h2>
+            <span id="close-modal-btn" class="close-btn">&times;</span>
+        </div>
+        <div class="modal-body">
+            <div>
+                <!-- MODIFIED: Text updated for clarity -->
+                <h3>1. {{ _('Create Offer (User 1)') }}</h3>
+                <p>{{ _('Click to generate and automatically copy your offer. Then, send it to your peer.') }}</p>
+                <button id="create-offer-btn" class="modal-button">{{ _('Generate & Copy Offer') }}</button>
+            </div>
+            <div>
+                 <!-- MODIFIED: Text updated for clarity -->
+                <h3>2. {{ _('Exchange & Process') }}</h3>
+                <p>{{ _('Paste the info from your peer here and click "Process". Your answer will be auto-copied.') }}</p>
+                <textarea id="sdp-exchange-box" class="sdp-box" placeholder="{{ _('Paste peer info here, or copy your info from here.') }}" style="height: 150px;"></textarea>
+                <button id="process-sdp-btn" class="modal-button" style="margin-top: 1rem;">{{ _('Process Offer / Answer') }}</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
