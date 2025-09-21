@@ -2,8 +2,6 @@
 
 > A fully serverless, end-to-end encrypted, local-first web chat application.
 
-*(Replace this with a screenshot of your running application)*
-
 This application provides a secure and private text communication channel directly between two browsers, with no server or intermediary involved in the message exchange. All session data, including cryptographic keys and chat history, is stored in a password-encrypted file on the user's local machine.
 
 ## Table of Contents
